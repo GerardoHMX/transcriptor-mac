@@ -30,6 +30,8 @@ struct VistaAjustes: View {
                          "Sigue disponible en la barra de menús. Durante una grabación siempre se ve en el Dock.", $ajustes.quitarDelDock)
                 }
                 actualizaciones
+                avisoLegal
+                creditos
                 Tarjeta {
                     titulo("Desinstalar")
                     HStack {
@@ -71,6 +73,35 @@ struct VistaAjustes: View {
             }
             Divider()
             fila("Avisar de versiones nuevas", "Consulta GitHub una vez al día, solo para conocer el número de versión.", $actualizador.automatica)
+        }
+    }
+
+    private var avisoLegal: some View {
+        Tarjeta {
+            titulo("Aviso legal")
+            Text("Graba solo si todas las personas aceptan. Las leyes sobre grabación y datos personales cambian según el lugar: cumplirlas es responsabilidad de quien usa la app.")
+                .fixedSize(horizontal: false, vertical: true)
+            Text("La transcripción puede tener errores. Revísala antes de usarla o compartirla. La app se ofrece tal cual, sin garantías, y nada de lo que muestra es asesoría legal.")
+                .foregroundStyle(Color.gris).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var creditos: some View {
+        Tarjeta {
+            titulo("Créditos")
+            credito("Transcripción", "[Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), de NVIDIA. Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).")
+            credito("Distinguir voces", "[Community-1](https://huggingface.co/pyannote/speaker-diarization-community-1), de pyannote, con WeSpeaker y BUT Speech@FIT. Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).")
+            credito("Modelos en el Mac", "[FluidAudio](https://github.com/FluidInference/FluidAudio), de Fluid Inference, que convirtió ambos modelos a Core ML. Licencia Apache 2.0.")
+            if let licencias = Bundle.main.url(forResource: "Licencias", withExtension: "txt") {
+                Button("Ver licencias completas") { NSWorkspace.shared.open(licencias) }.buttonStyle(.suave)
+            }
+        }
+    }
+
+    private func credito(_ titulo: String, _ texto: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(titulo).fontWeight(.medium)
+            Text(texto).font(.system(size: 13)).foregroundStyle(Color.gris).tint(.azul).fixedSize(horizontal: false, vertical: true)
         }
     }
 

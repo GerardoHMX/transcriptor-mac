@@ -7,7 +7,8 @@ find Sources Tests -name '*.swift' -exec touch {} +
 swift build -c release --product Transcriptor
 APP=build/Transcriptor.app
 rm -rf $APP # no sobrescribe el ejecutable de una app abierta
-mkdir -p $APP/Contents/MacOS
+mkdir -p $APP/Contents/MacOS $APP/Contents/Resources
+cp recursos/Licencias.txt $APP/Contents/Resources/
 cp recursos/Info.plist $APP/Contents/Info.plist
 cp .build/release/Transcriptor $APP/Contents/MacOS/Transcriptor
 codesign --force --sign - $APP

@@ -101,7 +101,8 @@ struct Lateral: View {
     private var meses: [(nombre: String, llamadas: [Llamada])] {
         var resultado: [(nombre: String, llamadas: [Llamada])] = []
         for llamada in modelo.llamadas {
-            let nombre = llamada.fecha.formatted(.dateTime.month(.wide).year().locale(Locale(identifier: "es_MX"))).localizedCapitalized
+            let mes = llamada.fecha.formatted(.dateTime.month(.wide).year().locale(Locale(identifier: "es_MX")))
+            let nombre = mes.prefix(1).uppercased() + mes.dropFirst()
             if resultado.last?.nombre == nombre { resultado[resultado.count - 1].llamadas.append(llamada) } else { resultado.append((nombre, [llamada])) }
         }
         return resultado
@@ -255,7 +256,7 @@ struct TranscriptorApp: App {
         resultado = Result { Modelo(almacen: try AlmacenSesiones()) }
         Delegado.modelo = try? resultado.get()
         #if DEBUG
-        if let modelo = Delegado.modelo { Capturas.generarSiSePide(modelo) }
+        Capturas.generarSiSePide()
         #endif
     }
 
