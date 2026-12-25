@@ -2,6 +2,9 @@ import Combine
 import SwiftUI
 import TranscriptorBase
 
+/// Guía en la página web. Solo se abre cuando el usuario lo pide.
+let guiaDeUso = URL(string: "https://gerardohmx.github.io/transcriptor-mac/#como-usar")!
+
 struct VistaPrincipal: View {
     @ObservedObject var modelo: Modelo
     @ObservedObject private var ajustes = Preferencias.shared
@@ -77,6 +80,18 @@ struct Lateral: View {
                     }
                 }
             }
+            Link(destination: guiaDeUso) {
+                HStack {
+                    Label("Cómo usar", systemImage: "questionmark.circle").font(.system(size: 14, weight: .medium))
+                    Spacer()
+                    Image(systemName: "arrow.up.right").font(.system(size: 11)).foregroundStyle(Color.gris)
+                }
+                .foregroundStyle(Color.tinta)
+                .padding(.horizontal, 12).padding(.vertical, 9)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .help("Abre la guía en el navegador")
             CajaDeTema()
             Button { modelo.seleccion = .ajustes } label: {
                 HStack {
@@ -162,6 +177,7 @@ struct MenuGrabacion: View {
         }
         .disabled(modelo.activa)
         Divider()
+        Link("Cómo usar", destination: guiaDeUso)
         Button("Ajustes…") {
             modelo.seleccion = .ajustes
             mostrar()
@@ -273,6 +289,7 @@ struct TranscriptorApp: App {
             CommandGroup(replacing: .appSettings) {
                 Button("Ajustes…") { Delegado.modelo?.seleccion = .ajustes; Ventana.mostrar() }.keyboardShortcut(",")
             }
+            CommandGroup(replacing: .help) { Link("Cómo usar Transcriptor", destination: guiaDeUso) }
             CommandGroup(after: .appInfo) {
                 Button("Buscar actualizaciones…") { Ventana.mostrar(); Delegado.modelo?.buscarActualizaciones() }
                 Button("Desinstalar Transcriptor…") { Desinstalador.confirmar() }

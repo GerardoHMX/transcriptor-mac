@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcriptor para Mac · Tus llamadas por escrito, en tu propio equipo</title>
+  <meta name="description" content="Transcribe en tu Mac las llamadas de cualquier app, en español e inglés, con permiso de los participantes. El audio no sale de tu equipo. Gratis.">
+  <link rel="canonical" href="https://gerardohmx.github.io/transcriptor-mac/">
+  <meta name="theme-color" content="#0C0E12">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Transcriptor para Mac">
+  <meta property="og:description" content="Transcribe en tu Mac las llamadas de cualquier app, en español e inglés, con permiso de los participantes. El audio no sale de tu equipo. Gratis.">
+  <meta property="og:url" content="https://gerardohmx.github.io/transcriptor-mac/">
+  <meta property="og:image" content="https://gerardohmx.github.io/transcriptor-mac/og.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Transcriptor para Mac">
+  <meta name="twitter:description" content="Transcribe en tu Mac las llamadas de cualquier app, en español e inglés, con permiso de los participantes. El audio no sale de tu equipo. Gratis.">
+  <meta name="twitter:image" content="https://gerardohmx.github.io/transcriptor-mac/og.jpg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#opciones">Saltar al contenido</a>
+
+  <!-- Navegación -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#inicio" aria-label="Transcriptor, inicio">
+      <img src="icon.png" alt="" width="28" height="28">
+      <span>Transcriptor</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#opciones">Opciones</a>
+      <a href="#como-usar">Cómo usar</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#aviso-legal">Aviso legal</a>
+      <a href="#creditos">Créditos</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" data-share type="button" aria-label="Compartir esta página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Compartir</span></button>
+      <a class="btn btn-primary btn-sm" data-download href="https://github.com/GerardoHMX/transcriptor-mac/releases/latest/download/Transcriptor.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Descargar</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="parallax-layer glow glow-a" data-speed="0.35" aria-hidden="true"></div>
+      <div class="parallax-layer glow glow-b" data-speed="0.2" aria-hidden="true"></div>
+      <div class="parallax-layer glow glow-c" data-speed="0.5" aria-hidden="true"></div>
+      <div class="parallax-layer hero-grid" data-speed="0.15" aria-hidden="true"></div>
+
+      <div class="floating" aria-hidden="true">
+        <span class="float-chip chip-red" data-speed="-0.25" style="--x:8%;--y:20%">● Grabando 12:04</span>
+        <span class="float-chip chip-green" data-speed="-0.45" style="--x:82%;--y:18%">Todos aceptaron</span>
+        <span class="float-chip chip-accent" data-speed="-0.15" style="--x:84%;--y:56%">Español + English</span>
+        <span class="float-chip chip-purple" data-speed="-0.35" style="--x:5%;--y:60%">Audio borrado</span>
+      </div>
+
+      <div class="hero-inner">
+        <p class="eyebrow reveal">Gratis · macOS 15 o posterior · Apple Silicon</p>
+        <h1 class="reveal">Tus llamadas, por escrito. <span class="grad">Y el audio, solo en tu Mac.</span></h1>
+        <p class="lead reveal">Transcriptor graba una llamada <strong>cuando tú lo decides</strong>, la convierte en texto en tu propio equipo e indica quién dijo qué. Funciona con el sonido de cualquier app.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-primary btn-lg" data-download href="https://github.com/GerardoHMX/transcriptor-mac/releases/latest/download/Transcriptor.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Descargar para Mac</span></a>
+          <a class="btn btn-ghost btn-lg" href="#como-usar">Cómo usar</a>
+        </div>
+        <p class="release-meta reveal" data-release-meta>En pruebas · archivo .dmg de 4 MB</p>
+      </div>
+
+      <div class="hero-eq reveal" aria-hidden="true"><canvas id="heroWave"></canvas></div>
+      <a class="scroll-hint" href="#app" aria-label="Ver más"><span></span></a>
+    </section>
+
+    <!-- Vista de la app con inclinación 3D -->
+    <section class="showcase" id="app" aria-label="Captura de la aplicación">
+      <div class="showcase-stage">
+        <figure class="tilt" id="tilt">
+          <img src="transcripcion.png" width="1080" height="860" loading="lazy" alt="Ventana de Transcriptor con una transcripción de ejemplo: hora, nombre de quien habló y lo que dijo">
+          <div class="tilt-shine" aria-hidden="true"></div>
+        </figure>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><b>0</b><span>audios enviados<br>a internet</span></div>
+        <div class="stat reveal"><b>2</b><span>idiomas, también<br>mezclados</span></div>
+        <div class="stat reveal"><b>2</b><span>permisos por<br>persona</span></div>
+        <div class="stat reveal"><b>1</b><span>clic para copiar<br>todo el texto</span></div>
+      </div>
+    </section>
+
+    <!-- Opciones -->
+    <section class="section" id="opciones">
+      <div class="section-head reveal">
+        <p class="eyebrow">Opciones</p>
+        <h2>Deja de tomar notas. <span class="grad">Pon atención.</span></h2>
+        <p class="lead">La app se encarga de escribir. Tú decides cuándo graba, qué se conserva y con quién se comparte.</p>
+      </div>
+
+      <!-- 1. Permiso -->
+      <article class="feature reveal" style="--tint:var(--green)">
+        <div class="feature-copy">
+          <span class="feature-num">01</span>
+          <h3>Primero, el permiso</h3>
+          <p>Te da el aviso listo para leer y registra lo que respondió cada persona. Si alguien no acepta la transcripción, no se puede empezar.</p>
+          <ul class="ticks">
+            <li><b>Aviso en español e inglés</b>, para leerlo o copiarlo al chat.</li>
+            <li><b>El audio se borra</b> al terminar, salvo que todos acepten conservarlo.</li>
+            <li><b>¿Llegó alguien tarde?</b> La grabación se pausa mientras le pides permiso.</li>
+          </ul>
+        </div>
+        <div class="feature-demo">
+          <div class="demo-card">
+            <div class="demo-top"><span class="demo-label">Prueba las respuestas</span></div>
+            <div class="people" id="people">
+              <div class="person" data-name="Ana"><b>Ana<small>En la llamada</small></b><fieldset class="ask" data-ask="texto"><legend>¿Transcribir?</legend><button type="button" data-v="si" aria-pressed="true">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></fieldset><fieldset class="ask" data-ask="audio"><legend>¿Conservar audio?</legend><button type="button" data-v="si" aria-pressed="true">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></fieldset></div>
+              <div class="person" data-name="Luis"><b>Luis<small>A mi lado</small></b><fieldset class="ask" data-ask="texto"><legend>¿Transcribir?</legend><button type="button" data-v="si" aria-pressed="true">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></fieldset><fieldset class="ask" data-ask="audio"><legend>¿Conservar audio?</legend><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="true">No</button></fieldset></div>
+            </div>
+            <div class="verdict" id="verdict" aria-live="polite"><b>Ya puedes empezar a grabar</b><span>El audio se borrará. Falta el permiso de Luis para conservarlo.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Quién dijo qué -->
+      <article class="feature feature-rev reveal" style="--tint:var(--blue)">
+        <div class="feature-copy">
+          <span class="feature-num">02</span>
+          <h3>Quién dijo qué</h3>
+          <p>Tu micrófono y el sonido de la llamada se graban por separado. Así distingue lo que dices tú de lo que dicen los demás, y también a quien está a tu lado.</p>
+          <ul class="ticks">
+            <li><b>Español e inglés mezclados</b>, sin traducirlos.</li>
+            <li><b>Hora de cada frase</b> y pausas marcadas en su lugar.</li>
+            <li><b>Corrige con un clic</b> el nombre o el texto.</li>
+          </ul>
+        </div>
+        <div class="feature-demo">
+          <div class="demo-card">
+            <div class="demo-top"><span class="demo-label">Ejemplo ficticio</span><span class="demo-value">Feria de la escuela</span></div>
+            <ol class="script" id="script"></ol>
+            <div class="chips" id="scriptChips" role="group" aria-label="Elegir ejemplo"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Privacidad -->
+      <article class="feature reveal" style="--tint:var(--purple)">
+        <div class="feature-copy">
+          <span class="feature-num">03</span>
+          <h3>Tus datos son tuyos</h3>
+          <p>No hay cuentas ni servidores nuestros. Todo queda en carpetas de tu Mac que puedes abrir, copiar o borrar cuando quieras.</p>
+          <ul class="ticks">
+            <li><b>Se conecta a internet</b> para descargar los modelos de voz, unos 500 MB, y para buscar versiones nuevas si tú lo pides.</li>
+            <li><b>Nunca envía</b> tu audio ni tus transcripciones.</li>
+          </ul>
+        </div>
+        <div class="feature-demo enh-grid">
+          <div class="enh"><b>Audio</b><p>Se procesa en tu Mac y se borra al terminar, salvo que todos acepten conservarlo.</p></div>
+          <div class="enh"><b>Texto</b><p>Se guarda en tu carpeta. Solo sale si tú lo copias o lo compartes.</p></div>
+          <div class="enh"><b>Activación</b><p>Nunca empieza sola, ni siquiera si se abre al iniciar sesión.</p></div>
+          <div class="enh"><b>Siempre visible</b><p>Mientras graba, el tiempo aparece en la barra de menús.</p></div>
+        </div>
+      </article>
+
+      <div class="extras">
+        <h3 class="reveal">Y además</h3>
+        <div class="extras-grid">
+          <div class="extra reveal"><b>Si algo falla, no se pierde</b><p>El audio se guarda por partes. Si la app se cierra, al volver puedes transcribir lo grabado.</p></div>
+          <div class="extra reveal"><b>Cambia de audífonos</b><p>Si cambias de micrófono a media llamada, la grabación sigue con el nuevo.</p></div>
+          <div class="extra reveal"><b>Escucha y descarga</b><p>Si todos aceptaron conservar el audio, puedes oírlo desde cualquier frase.</p></div>
+          <div class="extra reveal"><b>Resumen a tu manera</b><p>Copia el texto con las instrucciones y pégalo en el asistente que prefieras.</p></div>
+          <div class="extra reveal"><b>Claro, oscuro o translúcido</b><p>Elige el tema o deja que siga el de tu Mac.</p></div>
+          <div class="extra reveal"><b>Desde la barra de menús</b><p>Puedes quitarla del Dock al cerrar la ventana y abrirla al iniciar sesión.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo usar -->
+    <section class="section how" id="como-usar">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cómo usar</p>
+        <h2>De la llamada al texto.</h2>
+        <p class="lead">Haz una prueba corta antes de tu primera llamada importante.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-visual">
+          <div class="how-sticky">
+            <img src="nueva-llamada.png" width="1080" height="860" loading="lazy" alt="Pantalla de una llamada nueva, con el aviso para leer en voz alta y las respuestas de cada participante">
+          </div>
+        </div>
+        <ol class="steps" id="steps">
+          <li class="step"><span class="step-n">1</span><div><h3>Escribe quién participa</h3><p>Pulsa <b>Nueva llamada</b>. Pon tu nombre, el de la llamada y el de cada persona, e indica si está <b>En la llamada</b> o <b>A mi lado</b>.</p></div></li>
+          <li class="step"><span class="step-n">2</span><div><h3>Elige qué se oye</h3><p>En <b>App de la llamada</b> elige la app que usas, para que no entren otros sonidos. Si no aparece, pulsa el botón de actualizar o deja <b>Todo el sonido del Mac</b>.</p></div></li>
+          <li class="step"><span class="step-n">3</span><div><h3>Lee el aviso en voz alta</h3><p>La app te muestra el texto, en español o en inglés. También puedes copiarlo al chat.</p></div></li>
+          <li class="step"><span class="step-n">4</span><div><h3>Marca cada respuesta</h3><p>Hay dos permisos por persona: <b>transcribir</b> y <b>conservar el audio</b>. Quedarse callado no cuenta como sí.</p></div></li>
+          <li class="step"><span class="step-n">5</span><div><h3>Empieza a grabar</h3><p>Pulsa <b>Empezar a grabar</b>. La primera vez, macOS te pedirá permiso para el micrófono y para el audio del sistema. Verás el tiempo en la barra de menús.</p></div></li>
+          <li class="step"><span class="step-n">6</span><div><h3>Durante la llamada</h3><p><b>Pausar</b> detiene la grabación por un momento. Si entra alguien más, pulsa <b>Se unió alguien</b>: se pausa mientras le lees el aviso. Si alguien cambia de opinión, usa <b>Descartar la grabación…</b></p></div></li>
+          <li class="step"><span class="step-n">7</span><div><h3>Termina</h3><p>Pulsa <b>Detener y transcribir</b>. Al terminar tendrás el texto con marcas de tiempo y nombres, guardado en la carpeta <b>Transcripciones</b>.</p></div></li>
+          <li class="step"><span class="step-n">8</span><div><h3>Revisa y corrige</h3><p>Si había alguien a tu lado, indica de quién es cada voz. Haz clic en un nombre para cambiar quién habló o lo que dijo.</p></div></li>
+          <li class="step"><span class="step-n">9</span><div><h3>Copia o comparte</h3><p><b>Copiar todo el texto</b> lo deja listo para pegar donde quieras. Con <b>Compartir…</b> eliges qué enviar: transcripción, resumen o audio, si se conservó.</p></div></li>
+          <li class="step"><span class="step-n">10</span><div><h3>Haz un resumen</h3><p>En <b>Resumen</b>, copia el texto con las instrucciones, pégalo en el asistente que prefieras y guarda ahí el resultado. Solo sale el texto, y lo envías tú.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="extras" style="margin-top: 90px">
+        <h3 class="reveal">Para que salga mejor</h3>
+        <div class="extras-grid">
+          <div class="extra reveal"><b>Usa audífonos</b><p>Con bocina, el sonido de los demás puede tapar tu voz cuando hablan a la vez.</p></div>
+          <div class="extra reveal"><b>De uno en uno</b><p>Si dos personas hablan a la vez junto al mismo micrófono, puede faltar parte de lo dicho.</p></div>
+          <div class="extra reveal"><b>Revisa los nombres</b><p>Los apellidos y las palabras poco comunes son lo que más se equivoca. Puedes corregirlos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instalar -->
+    <section class="section install" id="instalar">
+      <div class="section-head reveal">
+        <p class="eyebrow">Instalar</p>
+        <h2>Tres pasos.</h2>
+      </div>
+      <div class="install-grid">
+        <div class="install-card reveal">
+          <span class="install-n">1</span>
+          <h3>Descarga y arrastra</h3>
+          <p>Abre <b>Transcriptor.dmg</b> y arrastra la app a <b>Aplicaciones</b>.</p>
+          <a class="btn btn-primary" data-download href="https://github.com/GerardoHMX/transcriptor-mac/releases/latest/download/Transcriptor.dmg">Descargar .dmg</a>
+        </div>
+        <div class="install-card reveal">
+          <span class="install-n">2</span>
+          <h3>Ábrela la primera vez</h3>
+          <p>macOS mostrará un aviso. Pulsa <b>Aceptar</b>, ve a <i>Ajustes del Sistema › Privacidad y seguridad</i> y pulsa <b>Abrir de todos modos</b>.</p>
+        </div>
+        <div class="install-card reveal">
+          <span class="install-n">3</span>
+          <h3>Descarga los modelos de voz</h3>
+          <p>La app te lo pedirá antes de transcribir. Son unos 500 MB y se hace una sola vez.</p>
+        </div>
+      </div>
+      <div class="gatekeeper reveal">
+        <figure>
+          <div class="mac-alert">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18v.01"/></svg>
+            <b>No se ha abierto Transcriptor.app</b>
+            Apple no ha podido verificar que Transcriptor.app no contenga software malicioso que pueda dañar tu Mac o comprometer tu privacidad.
+            <span>Trasladar a la Papelera</span><span>Aceptar</span>
+          </div>
+          <figcaption>Dibujo del aviso de macOS</figcaption>
+        </figure>
+        <div class="gatekeeper-copy">
+          <p class="eyebrow">¿Por qué aparece este aviso?</p>
+          <h3>Todavía no contamos con una cuenta de Apple Developer.</h3>
+          <p>Es el programa de pago con el que Apple comprueba las apps que se descargan fuera de su tienda. Sin él, macOS avisa de que no ha comprobado la app. Mientras tanto, puedes revisar esto antes de decidir:</p>
+          <ul>
+            <li>El <a href="https://github.com/GerardoHMX/transcriptor-mac">código completo está en GitHub</a>: cualquiera puede ver qué hace.</li>
+            <li>Pide dos permisos: el micrófono, para tu voz, y el audio del sistema, para la de los demás.</li>
+            <li>No instala controladores ni servicios.</li>
+          </ul>
+          <p>Descárgala solo desde esta página o desde GitHub. Para abrirla, elige <b>Aceptar</b>, no «Trasladar a la Papelera».</p>
+        </div>
+      </div>
+
+      <div class="section-head reveal" id="desinstalar" style="margin-top: 120px">
+        <p class="eyebrow">Desinstalar</p>
+        <h2>Se va la app, no tus textos.</h2>
+      </div>
+      <div class="install-grid">
+        <div class="install-card reveal"><span class="install-n">1</span><h3>Abre la opción</h3><p>En la app, ve a <b>Ajustes › Desinstalar…</b> También está en el ícono de la <b>barra de menús</b>.</p></div>
+        <div class="install-card reveal"><span class="install-n">2</span><h3>Decide sobre tus transcripciones</h3><p>Se conservan, a menos que marques la casilla para mandarlas a la Papelera.</p></div>
+        <div class="install-card reveal"><span class="install-n">3</span><h3>Confirma</h3><p>Se borran la app, tus ajustes, los modelos de voz, los permisos y el audio que no hayas transcrito.</p></div>
+      </div>
+    </section>
+
+    <!-- Aviso legal y créditos -->
+    <section class="section" id="aviso-legal">
+      <div class="section-head reveal">
+        <p class="eyebrow">Aviso legal</p>
+        <h2>Graba solo si todos aceptan.</h2>
+      </div>
+      <div class="legal">
+        <div class="install-card reveal">
+          <h3>Tu responsabilidad</h3>
+          <p>Las leyes sobre grabación y datos personales cambian según el lugar. Cumplirlas es responsabilidad de quien usa la app.</p>
+          <p>La app no puede comprobar que las respuestas que marcas sean ciertas. En México, los datos sensibles, como salud, religión o política, piden el consentimiento por escrito.</p>
+        </div>
+        <div class="install-card reveal">
+          <h3>Sin garantías</h3>
+          <p>La app está en pruebas y se ofrece tal cual. La transcripción puede tener errores: revísala antes de usarla o compartirla.</p>
+          <p>Nada de lo que muestran la app o esta página es asesoría legal.</p>
+        </div>
+      </div>
+
+      <div class="section-head reveal" id="creditos" style="margin: 120px 0 50px">
+        <p class="eyebrow">Créditos</p>
+        <h2>Gracias a quienes lo hacen posible.</h2>
+      </div>
+      <div class="install-grid legal-credits">
+        <div class="install-card reveal legal-card"><h3>Transcripción</h3><p><a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Parakeet TDT 0.6B v3</a>, de NVIDIA. Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p></div>
+        <div class="install-card reveal legal-card"><h3>Distinguir voces</h3><p><a href="https://huggingface.co/pyannote/speaker-diarization-community-1">Community-1</a>, de pyannote, con WeSpeaker y BUT Speech@FIT. Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p></div>
+        <div class="install-card reveal legal-card"><h3>Modelos en el Mac</h3><p><a href="https://github.com/FluidInference/FluidAudio">FluidAudio</a>, de Fluid Inference, que convirtió ambos modelos a Core ML. Licencia Apache 2.0.</p></div>
+      </div>
+      <p class="note">Los textos completos están en <a href="https://github.com/GerardoHMX/transcriptor-mac/blob/main/recursos/Licencias.txt">Licencias.txt</a> y dentro de la app, en Ajustes.</p>
+    </section>
+
+    <!-- Compartir y descargar -->
+    <section class="final" id="compartir">
+      <div class="parallax-layer glow glow-d" data-speed="0.25" aria-hidden="true"></div>
+      <div class="final-inner reveal">
+        <img src="icon.png" alt="" width="96" height="96" class="final-icon">
+        <h2>Que no se te escape lo importante.</h2>
+        <p class="lead">Gratis y con el código en GitHub. Si te gusta, compártelo.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" data-download href="https://github.com/GerardoHMX/transcriptor-mac/releases/latest/download/Transcriptor.dmg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            <span>Descargar para Mac</span>
+          </a>
+        </div>
+        <div class="share-row" aria-label="Compartir en">
+          <button class="share-btn" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Copiar enlace</span></button>
+          <a class="share-btn" data-net="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share-btn" data-net="x" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" data-net="facebook" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-btn" data-net="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="share-btn" data-net="telegram" target="_blank" rel="noopener">Telegram</a>
+          <a class="share-btn" data-net="email">Correo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Transcriptor para Mac</span>
+    <a href="https://github.com/GerardoHMX/transcriptor-mac" target="_blank" rel="noopener">Código en GitHub</a>
+    <a href="https://github.com/GerardoHMX/transcriptor-mac/releases" target="_blank" rel="noopener">Todas las versiones</a>
+  </footer>
+
+  <!-- Menú de compartir (cuando el navegador no tiene el menú nativo) -->
+  <div class="sheet" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h2 id="shareTitle">Compartir</h2>
+        <button class="sheet-close" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <div class="sheet-link">
+        <input type="text" readonly id="shareUrl" aria-label="Enlace de la página">
+        <button class="btn btn-primary btn-sm" type="button" data-copy>Copiar</button>
+      </div>
+      <div class="share-row">
+        <a class="share-btn" data-net="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="share-btn" data-net="x" target="_blank" rel="noopener">X</a>
+        <a class="share-btn" data-net="facebook" target="_blank" rel="noopener">Facebook</a>
+        <a class="share-btn" data-net="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="share-btn" data-net="telegram" target="_blank" rel="noopener">Telegram</a>
+        <a class="share-btn" data-net="email">Correo</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js" defer></script>
+  <!-- Widgets de Lienzo Web -->
+  <script src="https://tuwebapp.es/widget/v1.js" data-theme="glass" defer></script>
+</body>
+</html>

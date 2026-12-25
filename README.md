@@ -1,4 +1,8 @@
+<img src="docs/icon.png" alt="" width="96">
+
 # Transcriptor
+
+**[Página y guía de uso](https://gerardohmx.github.io/transcriptor-mac/)**
 
 App para Mac que graba una llamada cuando tú lo decides, la transcribe en tu propio equipo y guarda el texto en una carpeta tuya.
 
@@ -14,11 +18,11 @@ La app se conecta a internet para descargar los modelos de voz y, si lo pides o 
 
 Antes de grabar, lees el aviso y marcas lo que respondió cada persona:
 
-![Pantalla de una llamada nueva, con el aviso para leer en voz alta y las respuestas de cada participante](imagenes/nueva-llamada.png)
+![Pantalla de una llamada nueva, con el aviso para leer en voz alta y las respuestas de cada participante](docs/nueva-llamada.png)
 
 Al terminar, obtienes la transcripción con el nombre de quien habló:
 
-![Transcripción de una llamada con marcas de tiempo y nombres, en el tema oscuro](imagenes/transcripcion.png)
+![Transcripción de una llamada con marcas de tiempo y nombres, en el tema oscuro](docs/transcripcion.png)
 
 Las llamadas de las imágenes son ficticias.
 
